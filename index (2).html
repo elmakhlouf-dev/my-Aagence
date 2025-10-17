@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agence de Voyage - Évasion Voyages</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">Évasion Voyages</a>
+      <nav class="nav">
+        <a href="#destinations">Destinations</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <button id="btn-book" class="btn btn-primary">Réserver</button>
+      </nav>
+      <button class="nav-toggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Partez à l'aventure avec Évasion Voyages</h1>
+          <p>Des voyages sur mesure, des expériences locales, et des souvenirs inoubliables. Nous nous occupons de tout.</p>
+          <div class="hero-actions">
+            <button id="hero-book" class="btn btn-primary">Réserver maintenant</button>
+            <a href="#destinations" class="btn btn-secondary">Voir les destinations</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a3ed5c6db1a9b8f9b5b07e605ff6e9c" alt="Plage" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section container">
+      <h2>Nos services</h2>
+      <div class="services-grid">
+        <div class="card">
+          <h3>Voyages sur mesure</h3>
+          <p>Itinéraires personnalisés selon vos envies, budget et durée.</p>
+        </div>
+        <div class="card">
+          <h3>Guides locaux</h3>
+          <p>Guides francophones sélectionnés pour leurs connaissances et leur hospitalité.</p>
+        </div>
+        <div class="card">
+          <h3>Assistance 24/7</h3>
+          <p>Support avant, pendant et après votre voyage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations" class="section container">
+      <h2>Destinations populaires</h2>
+      <div id="destinations-grid" class="destinations-grid">
+        <!-- Destinations will be injected by JS -->
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>À propos</h2>
+      <p>Évasion Voyages est une agence indépendante spécialisée dans les voyages responsables et les expériences authentiques. Nous travaillons avec des partenaires locaux pour créer des séjours qui respectent les communautés et l'environnement.</p>
+    </section>
+
+    <section id="contact" class="section container contact-section">
+      <h2>Contactez-nous</h2>
+      <div class="contact-grid">
+        <form id="contact-form" class="contact-form">
+          <label>Nom
+            <input name="name" type="text" required />
+          </label>
+          <label>Email
+            <input name="email" type="email" required />
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <!-- Replace the form action with your endpoint (Formspree / Netlify Forms / serveur) -->
+          <button type="submit" class="btn btn-primary">Envoyer</button>
+        </form>
+        <div class="contact-info">
+          <p><strong>Téléphone :</strong> +33 1 23 45 67 89</p>
+          <p><strong>Adresse :</strong> 42 Rue des Voyages, 75001 Paris</p>
+          <p><strong>Horaires :</strong> Lun - Ven : 9h - 18h</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Évasion Voyages — Tous droits réservés</p>
+      <p><a href="#contact">Nous contacter</a></p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+      <h3 id="modal-title">Réserver un voyage</h3>
+      <form id="booking-form" class="booking-form">
+        <label>Nom complet
+          <input type="text" name="fullname" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Destination
+          <select name="destination" id="booking-destination" required>
+            <!-- options injected -->
+          </select>
+        </label>
+        <label>Date de départ
+          <input type="date" name="start_date" required>
+        </label>
+        <label>Nombre de voyageurs
+          <input type="number" name="guests" min="1" value="2" required>
+        </label>
+        <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+      </form>
+      <p class="modal-note">Nous vous contacterons pour confirmer et finaliser votre réservation.</p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
